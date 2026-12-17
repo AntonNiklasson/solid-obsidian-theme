@@ -40,9 +40,9 @@ body {
   --blockquote-border-color: var(--background-modifier-border-hover);
   --code-background: var(--background-secondary);
   --code-radius: 4px;
-  --link-decoration: none;
+  --link-decoration: underline;
   --link-decoration-hover: underline;
-  --link-external-decoration: none;
+  --link-external-decoration: underline;
   --link-external-decoration-hover: underline;
   --table-header-background: var(--background-secondary);
   --table-header-weight: 600;
@@ -54,9 +54,10 @@ body {
 
 /* Equal RGB channels keep the canvas free from a blue cast. */
 .theme-dark {
-  --color-base-00: #191919;
-  --color-base-05: #1c1c1c;
-  --color-base-10: #202020;
+  --solid-resize-grip: #ffffff;
+  --color-base-00: #151515;
+  --color-base-05: #181818;
+  --color-base-10: #1c1c1c;
   --color-base-20: #272727;
   --color-base-25: #303030;
   --color-base-30: #383838;
@@ -66,10 +67,10 @@ body {
   --color-base-60: #aaa9a6;
   --color-base-70: #c7c6c2;
   --color-base-100: #e2e1dd;
-  --background-primary: #191919;
-  --background-primary-alt: #1c1c1c;
-  --background-secondary: #161616;
-  --background-secondary-alt: #202020;
+  --background-primary: #151515;
+  --background-primary-alt: #181818;
+  --background-secondary: #121212;
+  --background-secondary-alt: #1c1c1c;
   --background-modifier-border: #303030;
   --background-modifier-border-hover: #454545;
   --background-modifier-border-focus: #777773;
@@ -80,7 +81,7 @@ body {
   --text-faint: #81817e;
   --text-accent: #7eaee8;
   --text-accent-hover: #a0c4f0;
-  --text-on-accent: #191919;
+  --text-on-accent: #151515;
   --interactive-normal: #272727;
   --interactive-hover: #303030;
   --interactive-accent: #7eaee8;
@@ -102,6 +103,7 @@ body {
 }
 
 .theme-light {
+  --solid-resize-grip: #292929;
   --color-base-00: #fafafa;
   --color-base-05: #f5f5f5;
   --color-base-10: #f0f0f0;
@@ -269,37 +271,54 @@ body {
   }
 }
 
-/* Single-tab sidebar controls float over content instead of reserving a row. */
-.workspace-split.mod-sidedock .workspace-tabs {
+/* Single-tab sidebar controls reveal only at the upper-right edge. */
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split) .workspace-tabs {
   position: relative;
 }
-.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top)
-  > .workspace-tab-header-container:has(
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split)
+  .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(
     > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
   ) {
   position: absolute;
   top: 0;
-  left: 0;
+  left: auto;
+  right: 6px;
   z-index: 10;
-  width: auto;
-  height: var(--header-height);
+  width: 44px;
+  height: 10px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
   border-radius: var(--radius-m);
-  background: var(--background-secondary);
-  visibility: hidden;
+  background: transparent;
+}
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split)
+  .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(
+    > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
+  ) > .workspace-tab-header-container-inner {
+  opacity: 0;
   pointer-events: none;
 }
-.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top):is(:hover, :focus-within)
-  > .workspace-tab-header-container:has(
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split)
+  .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(
     > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
-  ) {
-  visibility: visible;
+  ):is(:hover, :focus-within) {
+  height: var(--header-height);
+  overflow: visible;
+  background: var(--background-secondary);
+}
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split)
+  .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(
+    > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
+  ):is(:hover, :focus-within) > .workspace-tab-header-container-inner {
+  opacity: 1;
   pointer-events: auto;
 }
 /* The top row still holds the window controls and drag region. */
-.workspace-split.mod-sidedock .workspace-tabs.mod-top:not(:hover):not(:focus-within)
-  > .workspace-tab-header-container
+.workspace-split:is(.mod-sidedock, .mod-primary-split, .mod-secondary-split)
+  .workspace-tabs.mod-top > .workspace-tab-header-container:not(:hover):not(:focus-within)
   > .workspace-tab-header-container-inner:has(> .workspace-tab-header:only-child) {
-  visibility: hidden;
+  opacity: 0;
 }
 
 /* Floating resize grips. The native full-length drag target stays intact. */
@@ -338,7 +357,7 @@ body {
   width: 3px;
   height: 36px;
   border-radius: 999px;
-  background: var(--text-faint);
+  background: var(--solid-resize-grip);
   opacity: 0.2;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -355,8 +374,8 @@ body {
   height: 36px;
 }
 .workspace-leaf-resize-handle:is(:hover, :active)::after {
-  background: var(--interactive-accent);
-  opacity: 1;
+  background: var(--solid-resize-grip);
+  opacity: 0.5;
 }
 @media (prefers-reduced-motion: reduce) {
   .workspace-leaf-resize-handle::after { transition: none; }
@@ -378,4 +397,190 @@ body {
   .workspace-tab-container:has(> .workspace-leaf > .workspace-leaf-content[data-type="markdown"]) {
     padding: 2px;
   }
+}
+
+/* Native macOS vibrancy: apply the tint once, on the app container. */
+body.mod-macos.is-translucent.theme-dark {
+  --workspace-background-translucent: rgba(18, 18, 18, 0.8);
+}
+body.mod-macos.is-translucent.theme-light {
+  --workspace-background-translucent: rgba(240, 240, 240, 0.9);
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) {
+  --ribbon-background: transparent;
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+  background: transparent;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) .app-container {
+  background: var(--workspace-background-translucent);
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) :is(
+  .workspace, .workspace-split, .workspace-tabs, .workspace-tab-container,
+  .workspace-tab-header-container, .workspace-ribbon, .titlebar
+) {
+  background: transparent;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen)
+  :is(.mod-sidedock, .mod-primary-split, .mod-secondary-split) :is(
+    .workspace-leaf, .workspace-leaf-content, .view-content, .view-header,
+    .nav-header, .workspace-sidedock-vault-profile
+  ) {
+  background: transparent;
+}
+/* Content and navigation share the same native translucent backdrop. */
+body.mod-macos.is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf-content {
+  background: transparent;
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) .mod-root
+  .workspace-leaf-content:is([data-type="markdown"], [data-type="empty"]) :is(
+    .view-header, .view-content, .empty-state, .markdown-source-view, .markdown-reading-view,
+    .markdown-preview-view, .cm-editor, .cm-scroller, .cm-gutters
+  ) {
+  background-color: transparent;
+}
+
+/* Omnisearch: title, location, and a short excerpt. */
+.omnisearch-modal .omnisearch-result__icon,
+.omnisearch-modal .omnisearch-result__icon--emoji,
+.omnisearch-modal .omnisearch-result__extension,
+.omnisearch-modal .omnisearch-result__counter,
+.omnisearch-modal .prompt-instructions {
+  display: none;
+}
+.omnisearch-modal .suggestion-item {
+  padding: 10px 14px;
+  border-radius: var(--radius-m);
+}
+.omnisearch-modal .omnisearch-result__title {
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.omnisearch-modal .omnisearch-result__folder-path {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+.omnisearch-modal .omnisearch-result__body {
+  margin: 4px 0 0;
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+}
+.omnisearch-modal .omnisearch-default-highlight {
+  text-decoration: none;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.omnisearch-modal .omnisearch-result__folder-path .omnisearch-result__icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 0;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Dataview tables sit on the same surface as the note. */
+.markdown-rendered table.dataview.table-view-table {
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-row-background-hover: var(--background-modifier-hover);
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.5;
+  background: transparent;
+}
+.markdown-rendered table.dataview.table-view-table > thead > tr > th {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  font-weight: 600;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.markdown-rendered table.dataview.table-view-table > tbody > tr > td {
+  padding: 9px 10px;
+  vertical-align: top;
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: transparent;
+}
+.markdown-rendered table.dataview.table-view-table .dataview.small-text {
+  color: var(--text-faint);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+/* A quiet shared surface for Markdown and Dataview tables. */
+.theme-dark {
+  --solid-table-background: rgba(255, 255, 255, 0.035);
+  --solid-table-header-background: rgba(255, 255, 255, 0.025);
+}
+.theme-light {
+  --solid-table-background: rgba(0, 0, 0, 0.025);
+  --solid-table-header-background: rgba(0, 0, 0, 0.025);
+}
+.markdown-rendered table,
+.markdown-rendered table.dataview.table-view-table {
+  background: var(--solid-table-background);
+  --table-header-background: var(--solid-table-header-background);
+  --table-header-background-hover: var(--solid-table-header-background);
+}
+.markdown-rendered table > thead > tr > th,
+.markdown-rendered table.dataview.table-view-table > thead > tr > th {
+  background: var(--solid-table-header-background);
+}
+
+/* Bases use the note's quiet table surface instead of opaque blocks. */
+body .bases-view {
+  --bases-table-row-height: 38px;
+  --bases-table-header-background: var(--solid-table-header-background);
+  --bases-table-header-background-hover: var(--background-modifier-hover);
+  --bases-table-group-background: transparent;
+  --bases-table-summary-background: var(--background-secondary);
+  --bases-table-row-background-hover: var(--background-modifier-hover);
+  --bases-table-column-border-width: 0px;
+  --bases-table-border-color: color-mix(in srgb, var(--text-muted) 15%, transparent);
+}
+.bases-view .bases-tbody {
+  background: transparent;
+}
+.bases-view .bases-table-group {
+  background: transparent;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen)
+  .workspace-leaf-content[data-type="bases"] :is(.view-content, .view-header, .bases-header) {
+  background: transparent;
+}
+
+/* Fill spare table width with the leading (normally filename) column.
+   Keep native widths as minimums and retain horizontal scrolling on narrow panes. */
+.bases-view .bases-table :is(.bases-thead, .bases-tr) {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 100%;
+}
+.bases-view .bases-table :is(.bases-thead, .bases-tr) > .bases-td {
+  position: relative;
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: auto !important;
+  flex: 0 0 auto;
+}
+.bases-view .bases-table :is(.bases-thead, .bases-tr) > .bases-td:first-child {
+  flex-grow: 1;
+}
+
+/* The sticky header must share the expanded rows' full-width layout. */
+.bases-view .bases-table > .bases-thead {
+  width: 100% !important;
+  min-width: 100%;
+  box-sizing: border-box;
 }
