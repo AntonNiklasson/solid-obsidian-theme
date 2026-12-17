@@ -1,7 +1,6 @@
 {
   "name": "solid-obsidian-theme",
   "version": "0.2.0",
-  "main": "index.js",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",

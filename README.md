@@ -15,7 +15,10 @@ npm run install:vault -- /path/to/vault
 Choose Solid under Settings → Appearance. Restart Obsidian after installing a
 new manifest. CSS edits reload automatically after installation.
 
-Inter and Geist Mono must be installed locally; system fonts are fallbacks.
+Inter and Geist Mono variable fonts (normal and italic) are embedded in `theme.css`
+and work offline on desktop and mobile. No font installation is required.
+The GeistMono Nerd Font preference falls back to bundled Geist Mono when the patched
+font is unavailable; Nerd Font symbol glyphs are not included.
 Both editing and reading use monospace. Obsidian's font preferences take priority.
 
 The palette lives at the top of `theme.css`. Dark background: `#151515`, sidebar:
@@ -40,9 +43,14 @@ expand the leading column to use spare space. Excalidraw drawings keep their own
 Choose **Adapt to system** in Obsidian to follow macOS light/dark mode. These
 preferences belong to each vault and are not changed by the install script.
 
-`src/`, the old scripts, and `screenshot.png` are from the original 2022 theme.
-They are retained for reference and are not part of the current build. The screenshot
-shows the old design.
-
 Light mode uses `#fafafa` notes, `#f0f0f0` chrome, and `#2561a2` blue.
 Leave Obsidian’s accent override unset to use a blue adapted to each mode.
+
+## Font sources and licenses
+
+Inter v4.1: https://github.com/rsms/inter/tree/v4.1
+Geist Mono v1.9.2: https://www.npmjs.com/package/geist/v/1.9.2
+
+Unmodified WOFF2 assets and SIL Open Font License notices are in `assets/fonts/`.
+The notices are also embedded in the installable stylesheet so they travel with it.
+The root stylesheet is self-contained; the build makes no network requests.
