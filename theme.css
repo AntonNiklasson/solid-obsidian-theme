@@ -1,0 +1,381 @@
+/* Solid — simple, neutral, quiet. No Style Settings dependency. */
+body {
+  --font-interface-theme: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text-theme: "GeistMono Nerd Font", "Geist Mono", ui-monospace, monospace;
+  --font-monospace-theme: "GeistMono Nerd Font", "Geist Mono", ui-monospace, monospace;
+  --h1-size: 1.65em;
+  --h2-size: 1.35em;
+  --h3-size: 1.15em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --heading-spacing: 1.8em;
+  --line-height-normal: 1.65;
+  --file-line-width: 760px;
+  --file-margins: 24px;
+  --icon-size: 17px;
+  --icon-stroke: 1.6px;
+  --icon-opacity: 0.85;
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --input-radius: 4px;
+  --tab-radius: 4px;
+  --tab-curve: 0;
+  --tab-font-weight: 450;
+  --tab-outline-width: 0;
+  --header-height: 38px;
+  --ribbon-background: var(--background-secondary);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+  --tab-background-active: var(--background-modifier-hover);
+  --nav-item-background-active: var(--background-modifier-hover);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-weight-active: 500;
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color: var(--background-modifier-border-hover);
+  --code-background: var(--background-secondary);
+  --code-radius: 4px;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+  --table-header-background: var(--background-secondary);
+  --table-header-weight: 600;
+  --table-border-color: var(--background-modifier-border);
+  --hr-color: var(--background-modifier-border);
+  --indentation-guide-color: var(--background-modifier-border);
+  --indentation-guide-color-active: var(--background-modifier-border-hover);
+}
+
+/* Equal RGB channels keep the canvas free from a blue cast. */
+.theme-dark {
+  --color-base-00: #191919;
+  --color-base-05: #1c1c1c;
+  --color-base-10: #202020;
+  --color-base-20: #272727;
+  --color-base-25: #303030;
+  --color-base-30: #383838;
+  --color-base-35: #454545;
+  --color-base-40: #626262;
+  --color-base-50: #8d8d8d;
+  --color-base-60: #aaa9a6;
+  --color-base-70: #c7c6c2;
+  --color-base-100: #e2e1dd;
+  --background-primary: #191919;
+  --background-primary-alt: #1c1c1c;
+  --background-secondary: #161616;
+  --background-secondary-alt: #202020;
+  --background-modifier-border: #303030;
+  --background-modifier-border-hover: #454545;
+  --background-modifier-border-focus: #777773;
+  --background-modifier-hover: rgba(255, 255, 255, 0.055);
+  --background-modifier-active-hover: rgba(126, 174, 232, 0.12);
+  --text-normal: #e2e1dd;
+  --text-muted: #aaa9a6;
+  --text-faint: #81817e;
+  --text-accent: #7eaee8;
+  --text-accent-hover: #a0c4f0;
+  --text-on-accent: #191919;
+  --interactive-normal: #272727;
+  --interactive-hover: #303030;
+  --interactive-accent: #7eaee8;
+  --interactive-accent-hover: #a0c4f0;
+  --color-accent: #7eaee8;
+  --color-accent-1: #90b9ec;
+  --color-accent-2: #a0c4f0;
+  --color-accent-hsl: 213, 70%, 70%;
+  --text-selection: rgba(126, 174, 232, 0.2);
+  --text-highlight-bg: rgba(211, 183, 122, 0.2);
+  --color-red: #d58e8e;
+  --color-orange: #cba17d;
+  --color-yellow: #d3b77a;
+  --color-green: #afc4af;
+  --color-cyan: #96bebb;
+  --color-blue: #a0b7cc;
+  --color-purple: #b7a4c7;
+  --color-pink: #c7a2b3;
+}
+
+.theme-light {
+  --color-base-00: #fafafa;
+  --color-base-05: #f5f5f5;
+  --color-base-10: #f0f0f0;
+  --color-base-20: #e8e8e8;
+  --color-base-25: #dedede;
+  --color-base-30: #d3d3d3;
+  --color-base-35: #c4c4c4;
+  --color-base-40: #a0a0a0;
+  --color-base-50: #777777;
+  --color-base-60: #626262;
+  --color-base-70: #454545;
+  --color-base-100: #292929;
+  --background-primary: #fafafa;
+  --background-primary-alt: #f5f5f5;
+  --background-secondary: #f0f0f0;
+  --background-secondary-alt: #e8e8e8;
+  --background-modifier-border: #dedede;
+  --background-modifier-border-hover: #c4c4c4;
+  --background-modifier-border-focus: #888888;
+  --background-modifier-hover: rgba(25, 25, 25, 0.045);
+  --background-modifier-active-hover: rgba(37, 97, 162, 0.1);
+  --text-normal: #292929;
+  --text-muted: #626262;
+  --text-faint: #777777;
+  --text-accent: #2561a2;
+  --text-accent-hover: #1c4d84;
+  --text-on-accent: #ffffff;
+  --interactive-normal: #e8e8e8;
+  --interactive-hover: #dedede;
+  --interactive-accent: #2561a2;
+  --interactive-accent-hover: #1c4d84;
+  --color-accent: #2561a2;
+  --color-accent-1: #205792;
+  --color-accent-2: #1c4d84;
+  --color-accent-hsl: 211, 63%, 39%;
+  --text-selection: rgba(37, 97, 162, 0.16);
+  --text-highlight-bg: rgba(171, 130, 37, 0.17);
+  --color-red: #ac4242;
+  --color-orange: #95602e;
+  --color-yellow: #826717;
+  --color-green: #48714b;
+  --color-cyan: #327375;
+  --color-blue: #2561a2;
+  --color-purple: #77549b;
+  --color-pink: #9c4c79;
+}
+
+/* Typography stays consistent in Live Preview, source, and reading mode. */
+.markdown-rendered, .markdown-source-view {
+  font-variant-ligatures: none;
+  letter-spacing: -0.015em;
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--text-normal);
+}
+.cm-activeLine {
+  background: var(--background-modifier-hover);
+}
+.workspace-tab-header.is-active {
+  background: var(--tab-background-active);
+}
+.view-header-title-container {
+  opacity: 1;
+}
+
+/* Content tabs blend into the surrounding chrome until hovered. */
+.workspace-split.mod-root .workspace-tabs {
+  --tab-background-active: transparent;
+}
+.workspace-split.mod-root .workspace-tab-header,
+.workspace-split.mod-root .workspace-tab-header.is-active,
+.workspace-split.mod-root .workspace-tab-header-inner {
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-split.mod-root .workspace-tab-header:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* Center tab labels and reserve a trailing close control. */
+.workspace-split.mod-root .workspace-tab-header {
+  display: flex;
+  align-items: center;
+  --tab-font-weight: 600;
+}
+.workspace-split.mod-root .workspace-tab-header-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.workspace-split.mod-root .workspace-tab-header-inner-title {
+  flex: 1;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.workspace-split.mod-root .workspace-tab-header .workspace-tab-header-inner-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  visibility: hidden;
+}
+.workspace-split.mod-root .workspace-tab-header:is(:hover, :focus-within)
+  .workspace-tab-header-inner-close-button {
+  visibility: visible;
+}
+
+/* Quiet panes with consistent spacing. */
+.workspace, .workspace-split, .workspace-tabs {
+  background-color: var(--background-primary);
+}
+.workspace, .workspace-split {
+  --divider-color: transparent;
+}
+.workspace-split.mod-root .workspace-leaf {
+  box-shadow: none;
+}
+.workspace-tab-container:has(> .workspace-leaf > .workspace-leaf-content[data-type="markdown"]) {
+  padding: 6px;
+}
+.workspace-leaf:has(> .workspace-leaf-content[data-type="markdown"]) {
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+}
+.workspace-tab-header {
+  border-radius: var(--radius-s);
+}
+.workspace-tab-header::before, .workspace-tab-header::after,
+.workspace-tab-header-inner-close-button, .workspace-tab-header-new-tab,
+.view-header-nav-buttons, .inline-title, .status-bar {
+  display: none;
+}
+.workspace-tabs.mod-top .workspace-tab-header-container {
+  height: 38px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Keep note panes quiet, including when legacy focus styles remain loaded. */
+.workspace .workspace-leaf:has(> .workspace-leaf-content[data-type="markdown"]),
+.workspace .workspace-leaf.mod-active:has(> .workspace-leaf-content[data-type="markdown"]) {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.workspace .workspace-leaf.mod-active > .workspace-leaf-content[data-type="markdown"] {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Dim inactive content panes without affecting dividers or sidebars. */
+.workspace-split.mod-root .workspace-leaf > .workspace-leaf-content {
+  transition: opacity 120ms ease;
+}
+.workspace-split.mod-root:has(.workspace-leaf.mod-active)
+  .workspace-leaf:not(.mod-active) > .workspace-leaf-content {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-split.mod-root .workspace-leaf > .workspace-leaf-content {
+    transition: none;
+  }
+}
+
+/* Single-tab sidebar controls float over content instead of reserving a row. */
+.workspace-split.mod-sidedock .workspace-tabs {
+  position: relative;
+}
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top)
+  > .workspace-tab-header-container:has(
+    > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
+  ) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: auto;
+  height: var(--header-height);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  visibility: hidden;
+  pointer-events: none;
+}
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top):is(:hover, :focus-within)
+  > .workspace-tab-header-container:has(
+    > .workspace-tab-header-container-inner > .workspace-tab-header:only-child
+  ) {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* The top row still holds the window controls and drag region. */
+.workspace-split.mod-sidedock .workspace-tabs.mod-top:not(:hover):not(:focus-within)
+  > .workspace-tab-header-container
+  > .workspace-tab-header-container-inner:has(> .workspace-tab-header:only-child) {
+  visibility: hidden;
+}
+
+/* Floating resize grips. The native full-length drag target stays intact. */
+.workspace {
+  --divider-color-hover: transparent;
+  --divider-width-hover: 1px;
+}
+.workspace-leaf-resize-handle {
+  overflow: visible;
+}
+/* Extra hit area around the grip, without shrinking the native divider. */
+.workspace-leaf-resize-handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: inherit;
+}
+.workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle::before {
+  width: 72px;
+  height: 6px;
+}
+.workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle::before {
+  width: 6px;
+  height: 72px;
+}
+.workspace-leaf-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--text-faint);
+  opacity: 0.2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+/* Horizontal splits stack panes, so their grips run horizontally. */
+.workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle::after {
+  width: 36px;
+  height: 3px;
+}
+/* Sidebar boundary grips remain vertical, regardless of sidebar layout. */
+.workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle::after {
+  width: 3px;
+  height: 36px;
+}
+.workspace-leaf-resize-handle:is(:hover, :active)::after {
+  background: var(--interactive-accent);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-resize-handle::after { transition: none; }
+}
+
+/* Plugin surfaces inherit Solid's palette; avoid assumptions about their layout. */
+.dataview.table-view-table {
+  font-family: var(--font-text);
+}
+.dataview.table-view-table > thead > tr > th {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.omnisearch-result__title {
+  font-family: var(--font-interface);
+}
+
+@media (max-width: 600px) {
+  body { --file-margins: 16px; }
+  .workspace-tab-container:has(> .workspace-leaf > .workspace-leaf-content[data-type="markdown"]) {
+    padding: 2px;
+  }
+}
