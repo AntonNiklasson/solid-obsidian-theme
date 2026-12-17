@@ -19,7 +19,8 @@ Inter and Geist Mono variable fonts (normal and italic) are embedded in `theme.c
 and work offline on desktop and mobile. No font installation is required.
 The GeistMono Nerd Font preference falls back to bundled Geist Mono when the patched
 font is unavailable; Nerd Font symbol glyphs are not included.
-Both editing and reading use monospace. Obsidian's font preferences take priority.
+Both editing and reading use monospace. Desktop font preferences take priority;
+mobile uses bundled Inter and Geist Mono for a consistent appearance.
 
 The palette lives at the top of `theme.css`. Dark background: `#151515`, sidebar:
 `#121212`, text: `#e2e1dd`, blue accent: `#7eaee8`.
@@ -45,6 +46,12 @@ preferences belong to each vault and are not changed by the install script.
 
 Light mode uses `#fafafa` notes, `#f0f0f0` chrome, and `#2561a2` blue.
 Leave Obsidian’s accent override unset to use a blue adapted to each mode.
+
+## Mobile
+
+Mobile uses 14.5 px Geist Mono content, 20 px page margins, and compact list spacing.
+The active-line stripe is hidden. Floating controls use near-background fills,
+faint borders, muted icons, and no shadows; native tap sizes are preserved.
 
 ## Font sources and licenses
 

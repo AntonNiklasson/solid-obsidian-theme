@@ -816,3 +816,59 @@ body.mod-macos.is-translucent:not(.is-fullscreen)
   min-width: 100%;
   box-sizing: border-box;
 }
+
+/* Mobile keeps Solid's desktop typography with room for touch controls. */
+body.is-mobile {
+  --font-interface: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: "Geist Mono", ui-monospace, monospace;
+  --font-monospace: "Geist Mono", ui-monospace, monospace;
+  --font-text-size: 14.5px;
+  --file-margins: 20px;
+  --line-height-normal: 1.6;
+  --list-spacing: 0.15em;
+}
+body.is-mobile .markdown-source-view,
+body.is-mobile .markdown-rendered {
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  letter-spacing: -0.015em;
+}
+body.is-mobile .workspace-leaf-content[data-type="markdown"] :is(.view-content, .view-header) {
+  background-color: var(--background-primary);
+}
+body.is-mobile .markdown-source-view .cm-activeLine {
+  background: transparent;
+}
+/* No hover is required to reach a tab's close control on touch devices. */
+body.is-mobile .workspace-split.mod-root .workspace-tab-header
+  .workspace-tab-header-inner-close-button {
+  visibility: visible;
+}
+
+/* Mobile floating controls sit only slightly above the page surface. */
+body.is-mobile.theme-dark {
+  --solid-mobile-control-background: #1b1b1b;
+  --solid-mobile-control-border: rgba(255, 255, 255, 0.045);
+}
+body.is-mobile.theme-light {
+  --solid-mobile-control-background: #f3f3f3;
+  --solid-mobile-control-border: rgba(0, 0, 0, 0.045);
+}
+body.is-mobile :is(
+  .mobile-navbar, .mobile-toolbar-options-container,
+  .view-header .view-actions, .view-header-left .view-action
+) {
+  --raised-background: var(--solid-mobile-control-background);
+  --raised-shadow: none;
+  --raised-blur: none;
+  --raised-mask-display: none;
+  background: var(--solid-mobile-control-background);
+  border: 1px solid var(--solid-mobile-control-border);
+  box-shadow: none;
+}
+body.is-mobile .mobile-navbar-actions {
+  --icon-color: var(--text-muted);
+}
+body.is-mobile .view-header {
+  --icon-color: var(--text-muted);
+}
