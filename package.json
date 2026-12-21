@@ -1,24 +1,10 @@
 {
-	"name": "solid-obsidian-theme",
-	"version": "0.1.0",
-	"main": "index.js",
-	"license": "MIT",
-	"scripts": {
-		"dev": "nodemon -w src -e .scss -x \"yarn build && cp dist/solid.css example-vault/.obsidian/themes/solid.css\"",
-		"build": "parcel build src/index.scss -o solid.css",
-		"copy": "mv dist/index.css vault-path-placeholder/.obsidian/themes",
-		"lint": "prettier --check src",
-		"lint:fix": "prettier --write src"
-	},
-	"dependencies": {
-		"fs-extra": "^10.1.0",
-		"parcel-bundler": "^1.12.5"
-	},
-	"devDependencies": {
-		"esm": "^3.2.25",
-		"execa": "^6.1.0",
-		"nodemon": "^2.0.19",
-		"prettier": "^2.7.1",
-		"prettier-plugin-stylus": "^0.0.1-beta.3"
-	}
+  "name": "solid-obsidian-theme",
+  "version": "0.2.0",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node --watch-path=theme.css --watch-path=manifest.json scripts/build.mjs",
+    "install:vault": "node scripts/install.mjs"
+  }
 }

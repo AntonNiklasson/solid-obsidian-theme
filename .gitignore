@@ -2,3 +2,5 @@ dist
 .cache
 .env
 .yarn-error.log
+
+.local/
